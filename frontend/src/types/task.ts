@@ -1,0 +1,64 @@
+export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'IN_REVIEW' | 'DONE';
+export type TaskPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
+export type Task = {
+  id: string;
+  workspaceId: string;
+  title: string;
+  description?: string | null;
+  status: TaskStatus;
+  priority: TaskPriority;
+  position: number;
+  assigneeId?: string | null;
+  createdById: string;
+  dueDate?: string | null;
+  estimatedDuration?: number;
+  plannedStartDate?: string | null;
+  plannedEndDate?: string | null;
+  actualStartDate?: string | null;
+  actualEndDate?: string | null;
+  version: number;
+  createdAt: string;
+  updatedAt: string;
+  assignee?: { id: string; name: string; avatarUrl?: string | null } | null;
+  createdBy?: { id: string; name: string; avatarUrl?: string | null };
+};
+export type TaskQuery = {
+  search?: string;
+  status?: TaskStatus;
+  priority?: TaskPriority;
+  assigneeId?: string;
+  creatorId?: string;
+  dueFrom?: string;
+  dueTo?: string;
+  overdue?: boolean;
+  unassigned?: boolean;
+  sort?: string;
+  order?: 'asc' | 'desc';
+  page?: number;
+  limit?: number;
+};
+export type PaginatedTasks = {
+  items: Task[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+};
+export type TaskStats = {
+  workload: Array<{
+    id: string;
+    name: string;
+    completed: number;
+    open: number;
+  }>;
+  total: number;
+  completed: number;
+  pending: number;
+  inProgress: number;
+  inReview: number;
+  overdue: number;
+  unassigned: number;
+  completionPercentage: number;
+  byPriority: Array<{ priority: TaskPriority; _count: { _all: number } }>;
+  byStatus: Array<{ status: TaskStatus; _count: { _all: number } }>;
+};

@@ -1,0 +1,1 @@
+ALTER TABLE "Comment" ADD COLUMN "mentionIds" UUID[] NOT NULL DEFAULT ARRAY[]::UUID[];

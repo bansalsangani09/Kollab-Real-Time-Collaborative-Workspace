@@ -1,0 +1,6 @@
+{"chat.tools.edits.autoApprove": {
+  "**/*": true,
+  "**/.vscode/*.json": false,
+  "**/.env": false,
+  "**/.env.*": false
+}}

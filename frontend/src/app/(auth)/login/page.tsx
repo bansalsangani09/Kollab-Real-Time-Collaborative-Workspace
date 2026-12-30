@@ -1,0 +1,2 @@
+import Link from 'next/link'; import { AuthForm } from '@/components/auth/auth-form'; import { RedirectIfAuthenticated } from '@/components/auth/redirect-if-authenticated';
+export default function LoginPage() { return <RedirectIfAuthenticated><div className="mb-8"><Link href="/" className="text-sm text-muted-foreground lg:hidden">← Back to Kollab</Link><h1 className="mt-6 text-3xl font-bold tracking-tight">Welcome back</h1><p className="mt-2 text-muted-foreground">Sign in to continue to your workspace.</p></div><AuthForm mode="login" /></RedirectIfAuthenticated>; }

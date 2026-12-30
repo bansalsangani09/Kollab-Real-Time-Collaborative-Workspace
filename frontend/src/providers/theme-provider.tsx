@@ -1,0 +1,5 @@
+'use client';
+import { createContext, useContext, useEffect, useState } from 'react';
+type Theme = 'light' | 'dark' | 'system'; const ThemeContext = createContext<{ theme: Theme; setTheme: (theme: Theme) => void }>({ theme: 'system', setTheme: () => undefined });
+export function ThemeProvider({ children }: { children: React.ReactNode }) { const [theme, setThemeState] = useState<Theme>('system'); useEffect(() => { const stored = localStorage.getItem('kollab-theme') as Theme | null; if (stored) setThemeState(stored); }, []); useEffect(() => { const root = document.documentElement; const dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches); root.classList.toggle('dark', dark); }, [theme]); const setTheme = (value: Theme) => { setThemeState(value); localStorage.setItem('kollab-theme', value); }; return <ThemeContext.Provider value={{ theme, setTheme }}>{children}</ThemeContext.Provider>; }
+export const useTheme = () => useContext(ThemeContext);
